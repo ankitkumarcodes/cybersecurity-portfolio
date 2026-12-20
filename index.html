@@ -1,176 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Password Strength Checker</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
-body{
-    background:linear-gradient(135deg,#38534edf,#00f2fe);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
-
-.container{
-    background:#edc7a1;
-    padding:25px;
-    width:350px;
-    border-radius:60px;
-    box-shadow:0 10px 20px rgba(182, 167, 119, 0.2);
-}
-
-h2{
-    text-align:center;
-    margin: bottom 30px;
-}
-
-input{
-    width:100%;
-    padding:12px;
-    border:2px solid #ccc;
-    border-radius:6px;
-    font-size:16px;
-}
-
-.bar{
-    width:100%;
-    height:10px;
-    background:#ec3e3e;
-    border: radius 10px;
-    margin-top:15px;
-    overflow:hidden;
-}
-
-#progress{
-    height:100%;
-    width:0%;
-    background:rgb(217, 70, 153);
-    transition:.3s;
-}
-
-#text{
-    margin-top:12px;
-    font-weight:bold;
-    text-align:center;
-}
-
-ul{
-    margin-top:15px;
-    padding-left:20px;
-}
-
-li{
-    color:red;
-    margin:5px 0;
-}
-
-.valid{
-    color:green;
-}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Cybersecurity portfolio featuring security projects, learning, and practical work.">
+  <title>Cybersecurity Portfolio | Your Name</title>
+  <style>
+    :root{--bg:#101611;--panel:#17211b;--line:#29382e;--text:#edf5ee;--muted:#a6b5a9;--green:#a9f06a;--mint:#6ce4be}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#203428 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:750;letter-spacing:.03em}.brand b{color:var(--green)}.links{display:flex;gap:26px}.links a{text-decoration:none;color:var(--muted);font-size:14px}.links a:hover{color:var(--green)}
+    .hero{padding:98px 0 86px;max-width:760px}.eyebrow{color:var(--green);font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--green)}.hero p{font-size:18px;color:var(--muted);max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;padding:11px 17px;border-radius:8px;text-decoration:none;font-weight:650;border:1px solid var(--line)}.primary{background:var(--green);color:#142014;border-color:var(--green)}.button:hover{transform:translateY(-1px)}
+    section{padding:52px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:28px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);margin:0;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#1a261e,#141c17);border:1px solid var(--line);border-radius:13px;padding:24px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{color:var(--green);font:22px ui-monospace,monospace}.tag{font:12px ui-monospace,monospace;color:var(--mint);border:1px solid #6ce4be40;padding:4px 8px;border-radius:99px}.card h3{margin:16px 0 7px;font-size:19px}.card p{color:var(--muted);margin:0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tags span{font-size:12px;color:#d4ded6;background:#ffffff0b;border:1px solid #ffffff12;border-radius:5px;padding:3px 8px}.card a{display:inline-block;margin-top:18px;color:var(--green);text-decoration:none;font-size:14px;font-weight:650}.about{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}.about p{color:var(--muted);margin-top:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px}.panel h3{margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:9px}.chips span{border:1px solid var(--line);border-radius:7px;padding:7px 10px;color:#d8e3da;font-size:13px}.contact{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(110deg,#203628,#17231b);border:1px solid #344c39;border-radius:14px;padding:28px}.contact h2{margin:0 0 5px}.contact p{margin:0;color:var(--muted)}footer{padding:34px 0 44px;color:#819085;font-size:13px;border-top:1px solid #ffffff12;margin-top:50px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:700px){.links{gap:12px}.links a{font-size:12px}.hero{padding:72px 0 58px}.grid,.about{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:6px}.contact{align-items:flex-start;flex-direction:column}}
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <h2>Password Strength Checker</h2>
-
-    <input type="password" id="password" placeholder="Enter Password">
-
-    <div class="bar">
-        <div id="progress"></div>
-    </div>
-
-    <p id="text">Strength:</p>
-    <p id="strength">strength:</p>
-
-    <ul>
-        <li id="len">At least 8 characters</li>
-        <li id="up">Uppercase letter</li>
-        <li id="low">Lowercase letter</li>
-        <li id="num">Number</li>
-        <li id="sp">Special character</li>
-        <li id="no-spaces">No spaces</li>
-      
-    </ul>
-</div>
-
-<script>
-const password=document.getElementById("password");
-const showpassword=document.getElementById("showpassword");
-const progress=document.getElementById("progress");
-const text=document.getElementById("text");
-
-
-password.addEventListener("input",()=>{
-
-let value=password.value;
-let score=0;
-
-check(value.length>=8,"len");
-check(/[A-Z]/.test(value),"up");
-check(/[a-z]/.test(value),"low");
-check(/[0-9]/.test(value),"num");
-check(/[^A-Za-z0-9]/.test(value),"sp");
-
-function check(condition,id){
-    if(condition){
-        score++;
-        document.getElementById(id).classList.add("valid");
-    }else{
-        document.getElementById(id).classList.remove("valid");
-    }
-}
-
-if(value.length===0){
-    progress.style.width="0%";
-    text.innerHTML="Strength:";
-    return;
-}
-if(this.checked){
-    password.type="text";
-}else{
-    password.type="password";
-}   
-
-if(score<=1){
-    progress.style.width="20%";
-    progress.style.background="red";
-    text.innerHTML="Strength: Very Weak";
-}
-else if(score==2){
-    progress.style.width="40%";
-    progress.style.background="orange";
-    text.innerHTML="Strength: Weak";
-}
-else if(score==3){
-    progress.style.width="60%";
-    progress.style.background="gold";
-    text.innerHTML="Strength: Medium";
-}
-else if(score==4){
-    progress.style.width="80%";
-    progress.style.background="dodgerblue";
-    text.innerHTML="Strength: Strong";
-}
-else{
-    progress.style.width="100%";
-    progress.style.background="green";
-    text.innerHTML="Strength: Very Strong";
-}
-
-});
-</script>
-
+  <header class="wrap nav"><a class="brand" href="#top" style="text-decoration:none">&lt;<b>YOUR NAME</b>/&gt;</a><nav class="links" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+  <main id="top" class="wrap">
+    <section class="hero"><div class="eyebrow">Cybersecurity learner · Open to opportunities</div><h1>Building a safer<br><span>digital world.</span></h1><p>Hi, I’m <strong>Your Name</strong>. I’m learning cybersecurity through hands-on projects in secure coding, application security, and defensive engineering.</p><div class="actions"><a class="button primary" href="#projects">Explore my work ↓</a><a class="button" href="https://www.linkedin.com/in/YOUR-LINKEDIN/">LinkedIn ↗</a><a class="button" href="https://github.com/YOUR-USERNAME">GitHub ↗</a></div></section>
+    <section id="projects"><div class="section-head"><h2>Featured projects</h2><p>Small projects, practical security ideas.</p></div><div class="grid">
+      <article class="card"><div class="card-top"><span class="icon">01 /</span><span class="tag">Web security</span></div><h3>Password Strength Checker</h3><p>A browser-based checker that gives feedback on password length and character variety. The check runs locally in the page.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Input validation</span></div><a href="https://github.com/YOUR-USERNAME/password-checking">View source ↗</a></article>
+      <article class="card"><div class="card-top"><span class="icon">02 /</span><span class="tag">Backend security</span></div><h3>In-memory Rate Limiter</h3><p>A Node.js utility with sliding-window and token-bucket strategies to limit requests by client and resource.</p><div class="tags"><span>Node.js</span><span>JavaScript</span><span>Rate limiting</span><span>Concurrency</span></div><a href="https://github.com/YOUR-USERNAME/password-checking">View source ↗</a></article>
+    </div></section>
+    <section id="about"><div class="section-head"><h2>About me</h2><p>Curious, consistent, and learning by building.</p></div><div class="about"><p>I’m developing practical cybersecurity skills and documenting what I learn through projects. I’m especially interested in how secure software is designed, tested, and improved. I value clear documentation, responsible testing, and steady hands-on practice.</p><div class="panel"><h3>Current focus</h3><div class="chips"><span>Application security</span><span>Secure coding</span><span>Network fundamentals</span><span>JavaScript</span><span>Linux fundamentals</span><span>OWASP Top 10</span></div></div></div></section>
+    <section id="contact"><div class="contact"><div><h2>Let’s connect</h2><p>Interested in cybersecurity, learning opportunities, or project feedback?</p></div><div class="actions" style="margin:0"><a class="button primary" href="https://www.linkedin.com/in/YOUR-LINKEDIN/">Connect on LinkedIn ↗</a><a class="button" href="mailto:YOUR-EMAIL@example.com">Email me ↗</a></div></div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Your Name · Built with curiosity.</span><span>Only authorized security testing. Always.</span></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
